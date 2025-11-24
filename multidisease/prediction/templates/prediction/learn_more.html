@@ -1,0 +1,140 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn More - Multi Disease Prediction</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/learn_more.css' %}">
+</head>
+
+<body>
+
+    <!-- Top Heading -->
+    <section class="header-section">
+        <h2>About Our Prediction System</h2>
+        <p>Understanding the science behind disease risk prediction</p>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="info-card">
+        <h3><i class="fa-solid fa-brain"></i> How It Works</h3>
+        <p>
+            Our Multi Disease Prediction System uses a sophisticated rule-based algorithm that evaluates multiple
+            health and lifestyle factors to predict the risk of three major lifestyle-related diseases:
+            diabetes, heart disease, and obesity.
+        </p>
+        <p>
+            The system analyzes over 17 different parameters including BMI, dietary habits, physical activity,
+            sleep patterns, stress levels, and family history to generate personalized risk assessments.
+        </p>
+    </section>
+
+    <!-- RISK FACTORS -->
+    <section class="info-card">
+        <h3><i class="fa-solid fa-list"></i> Risk Factors Analyzed</h3>
+
+        <div class="columns">
+            <div>
+                <h4>Diabetes Risk</h4>
+                <ul>
+                    <li>Body Mass Index (BMI)</li>
+                    <li>Daily sugar intake</li>
+                    <li>Junk food frequency</li>
+                    <li>Physical activity level</li>
+                    <li>Family history</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Heart Disease Risk</h4>
+                <ul>
+                    <li>Smoking status</li>
+                    <li>Alcohol consumption</li>
+                    <li>Stress levels</li>
+                    <li>Exercise habits</li>
+                    <li>Sleep quality</li>
+                    <li>Family history</li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Obesity Risk</h4>
+                <ul>
+                    <li>BMI calculation</li>
+                    <li>Daily caloric intake</li>
+                    <li>Activity level</li>
+                    <li>Junk food habits</li>
+                    <li>Sleep duration</li>
+                    <li>Genetic predisposition</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULATION METHOD -->
+    <section class="info-card">
+        <h3><i class="fa-solid fa-chart-line"></i> Risk Calculation Methodology</h3>
+
+        <p>
+            The prediction algorithm uses a weighted scoring system based on established medical research
+            and epidemiological studies. Each factor contributes to the overall risk score:
+        </p>
+
+        <ul>
+            <li><b>BMI Impact:</b> Higher BMI significantly increases risks for diabetes and obesity.</li>
+            <li><b>Age Factor:</b> Risk increases progressively after age 45.</li>
+            <li><b>Dietary Habits:</b> High sugar & calorie intake increases risk sharply.</li>
+            <li><b>Substance Use:</b> Smoking & alcohol increase cardiovascular risks.</li>
+            <li><b>Genetic Factors:</b> Family history adds 15–25% risk.</li>
+            <li><b>Stress & Sleep:</b> Poor sleep and stress elevate risks.</li>
+        </ul>
+
+        <p><b>Risk categories:</b></p>
+        <ul>
+            <li style="color: green;"><b>Low Risk (0–30%)</b>: Maintain healthy habits</li>
+            <li style="color: orange;"><b>Moderate Risk (31–60%)</b>: Lifestyle improvements recommended</li>
+            <li style="color: red;"><b>High Risk (61–100%)</b>: Medical consultation advised</li>
+        </ul>
+    </section>
+
+    <!-- DISCLAIMER -->
+    <section class="info-card">
+        <h3><i class="fa-solid fa-shield-halved"></i> Limitations & Disclaimer</h3>
+
+        <p><b>Important Notice:</b></p>
+
+        <ul>
+            <li>This system provides <b>predictive risk assessments</b>, not medical diagnoses.</li>
+            <li>Results are based on self-reported data & statistical modeling.</li>
+            <li>Real diagnosis requires clinical evaluation & medical tests.</li>
+            <li>The algorithm does NOT replace professional medical consultation.</li>
+            <li>Predictions may not cover all individual health complexities.</li>
+        </ul>
+
+        <p class="highlight">
+            Always consult with qualified healthcare professionals for accurate diagnosis and personalized treatment plans.
+        </p>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section">
+        <h2>Ready to Assess Your Health?</h2>
+        <p>Take the first step towards understanding your disease risk factors</p>
+
+        <div class="cta-buttons">
+            <a href="/predict/level1/" class="btn-start">Start Assessment</a>
+            <a href="/dashboard/" class="btn-home">Back to Home</a>
+        </div>
+    </section>
+
+</body>
+</html>

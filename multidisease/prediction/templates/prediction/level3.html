@@ -1,0 +1,77 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/assessment.css' %}">
+
+<div class="page-title">Health Assessment</div>
+<div class="page-subtitle">Step 3 of 4</div>
+
+<div class="progress-container">
+    <div class="progress-bar" style="width: 75%;"></div>
+</div>
+
+<div class="card-box">
+    <div class="card-title">🏃 Lifestyle Information</div>
+
+    <form action="{% url 'save_lifestyle' %}" method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Activity Level *</label>
+            <select name="activity" required>
+                <option value="">Select</option>
+                <option value="low">Low</option>
+                <option value="moderate">Moderate</option>
+                <option value="high">High</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Sleep Duration *</label>
+            <select name="sleep" required>
+                <option value="">Select</option>
+                <option value="low">0-4</option>
+                <option value="medium">5-8</option>
+                <option value="high">9-12</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Water Intake (liters) *</label>
+            <select name="water" required>
+                <option value="">Select</option>
+                <option value="1">1L</option>
+                <option value="2">2L</option>
+                <option value="3">3L+</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Stress Level *</label>
+            <select name="stress" required>
+                <option value="">Select</option>
+                <option value="low">Low</option>
+                <option value="moderate">Moderate</option>
+                <option value="high">High</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Smoking *</label>
+            <select name="smoke" required>
+                <option value="">Select</option>
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Alcohol *</label>
+            <select name="alcohol" required>
+                <option value="">Select</option>
+                <option value="no">No</option>
+                <option value="yes">Yes</option>
+            </select>
+        </div>
+
+        <button class="btn-primary">Next</button>
+    </form>
+</div>

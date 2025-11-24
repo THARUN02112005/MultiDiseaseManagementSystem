@@ -1,0 +1,46 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/assessment.css' %}">
+
+<div class="page-title">Health Assessment</div>
+<div class="page-subtitle">Step 4 of 4</div>
+
+<div class="progress-container">
+    <div class="progress-bar" style="width: 100%;"></div>
+</div>
+
+<div class="card-box">
+    <div class="card-title">💙 Family History</div>
+
+    <form action="{% url 'save_family' %}" method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Diabetes *</label>
+            <select name="fh_diabetes" required>
+                <option value="">Select</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Heart Disease *</label>
+            <select name="fh_heart" required>
+                <option value="">Select</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Obesity *</label>
+            <select name="fh_obesity" required>
+                <option value="">Select</option>
+                <option value="yes">Yes</option>
+                <option value="no">No</option>
+            </select>
+        </div>
+
+        <button class="btn-primary">Get Prediction</button>
+    </form>
+</div>

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Dashboard</h2>
+<p>Welcome to Multi Disease Prediction System.</p>
+
+<div class="row mt-4">
+
+    <div class="col-md-4">
+        <div class="card p-4 shadow">
+            <h5>Start Prediction</h5>
+            <p>Begin the multi-level disease prediction test.</p>
+            <a href="/predict/" class="btn btn-primary">Start</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-4 shadow">
+            <h5>Your Previous Reports</h5>
+            <p>View all your saved medical risk prediction reports.</p>
+            <a href="/reports/" class="btn btn-success">View</a>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-4 shadow">
+            <h5>User Profile</h5>
+            <p>View and update your personal information.</p>
+            <a href="/profile/" class="btn btn-secondary">Profile</a>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

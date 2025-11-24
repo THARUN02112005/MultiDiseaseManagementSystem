@@ -1,0 +1,406 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Dashboard</title>
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- NAVBAR -->
+<nav class="bg-white shadow-sm py-4 px-8 flex justify-between items-center fixed top-0 left-0 w-full z-50">
+
+    <!-- Logo / Title -->
+    <a href="{% url 'dashboard' %}" class="text-2xl font-bold text-teal-600">
+        MultiDisease
+    </a>
+
+    <!-- Menu Items -->
+    <div class="hidden md:flex gap-8 text-gray-700 font-medium">
+
+        <a href="{% url 'dashboard' %}" class="hover:text-teal-500 transition">
+            Home
+        </a>
+
+        <a href="{% url 'learn_more' %}" class="hover:text-teal-500 transition">
+            About Us
+        </a>
+
+        <a href="/predict/level1/" class="hover:text-teal-500 transition">
+            Check Health
+        </a>
+
+        <a href="{% url 'history' %}" class="hover:text-teal-500 transition">
+            History
+        </a>
+
+        <a href="{% url 'feedback' %}" class="hover:text-teal-500 transition">
+            Feedback
+        </a>
+        
+
+        <a href="{% url 'profile' %}" class="hover:text-teal-500 transition">
+            Profile
+        </a>
+
+    </div>
+
+    <!-- Mobile Menu Icon -->
+    <button id="menuBtn" class="md:hidden text-3xl text-gray-700">
+        ☰
+    </button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div id="mobileMenu"
+     class="hidden bg-white shadow-md p-5 fixed top-16 right-5 w-48 rounded-xl md:hidden z-50">
+
+    <a href="{% url 'dashboard' %}" class="block py-2 text-gray-700 hover:text-teal-500">Home</a>
+    <a href="{% url 'learn_more' %}" class="block py-2 text-gray-700 hover:text-teal-500">About Us</a>
+    <a href="/predict/level1/" class="block py-2 text-gray-700 hover:text-teal-500">Check Health</a>
+    <a href="{% url 'history' %}" class="block py-2 text-gray-700 hover:text-teal-500">History</a>
+    <a href="{% url 'profile' %}" class="block py-2 text-gray-700 hover:text-teal-500">Profile</a>
+</div>
+
+<script>
+    const btn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    btn.onclick = () => {
+        mobileMenu.classList.toggle("hidden");
+    };
+</script>
+
+<!-- Add spacing because navbar is fixed -->
+<div class="h-20"></div>
+
+
+    <!-- Top Badge -->
+    <div class="text-center mt-10">
+        <span class="px-5 py-2 bg-white rounded-full shadow text-sm font-medium flex justify-center items-center gap-2 mx-auto w-fit">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                      d="M12 8c.917 0 1.667-.75 1.667-1.667S12.917 4.667 12 4.667 10.333 5.417 10.333 6.333 11.083 8 12 8zM12 10.667c-1.84 0-3.333 1.493-3.333 3.333v1.667h6.666V14c0-1.84-1.493-3.333-3.333-3.333z"/>
+            </svg>
+            Advanced Health Analytics
+        </span>
+    </div>
+
+    <!-- MAIN TITLE -->
+    <div class="text-center mt-6">
+        <h1 class="text-4xl font-bold">Multi Disease</h1>
+        <h1 class="text-4xl font-bold text-teal-500 mt-1">Prediction System</h1>
+
+        <p class="mt-5 text-gray-600 max-w-2xl mx-auto">
+            Assess your risk for diabetes, heart disease, and obesity based on lifestyle and health data. 
+            Get personalized insights and actionable recommendations.
+        </p>
+    </div>
+
+    <!-- Buttons -->
+    <div class="flex justify-center gap-4 mt-8">
+        <a href="/predict/level1/"
+            class="bg-teal-500 hover:bg-teal-600 text-white px-6 py-3 rounded-lg text-lg shadow">
+            Start Health Assessment
+        </a>
+        <a href="{% url 'learn_more' %}"
+            class="bg-teal-500 hover:bg-teal-600 text-white px-6 py-3 rounded-lg text-lg shadow">
+            Learn More
+        </a>
+    </div>
+
+    <!-- SECTION: Comprehensive Analysis -->
+    <section class="mt-20" id="learn">
+        <h2 class="text-center text-3xl font-bold">Comprehensive Health Analysis</h2>
+        <p class="text-center mt-2 text-gray-600">
+            Our system evaluates multiple risk factors to provide accurate disease risk predictions
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-10 max-w-5xl mx-auto px-4">
+
+            <!-- CARD 1 -->
+            <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+                <div class="text-center">
+                    <div class="bg-blue-100 p-3 w-fit mx-auto rounded-lg">
+                        <span class="text-blue-600">✓</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mt-4">Diabetes Risk</h3>
+                    <p class="text-gray-600 mt-2">
+                        Analyze BMI, sugar intake, diet patterns, and family history to predict diabetes risk.
+                    </p>
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+                <div class="text-center">
+                    <div class="bg-blue-100 p-3 w-fit mx-auto rounded-lg">
+                        <span class="text-blue-600">❤</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mt-4">Heart Disease Risk</h3>
+                    <p class="text-gray-600 mt-2">
+                        Evaluate cardiovascular health based on activity level, smoking, stress & habits.
+                    </p>
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="bg-white p-6 rounded-xl shadow hover:shadow-lg transition">
+                <div class="text-center">
+                    <div class="bg-blue-100 p-3 w-fit mx-auto rounded-lg">
+                        <span class="text-blue-600">⚖</span>
+                    </div>
+                    <h3 class="text-xl font-semibold mt-4">Obesity Risk</h3>
+                    <p class="text-gray-600 mt-2">
+                        Calculated using BMI, caloric intake, physical activity, and diet habits.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="mt-24 bg-white py-20 rounded-t-3xl">
+        <h2 class="text-center text-3xl font-bold">How It Works</h2>
+        <p class="text-center text-gray-600 mt-2">Simple 4-step process to get your personalized health assessment</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 max-w-6xl mx-auto mt-12 gap-12 text-center">
+
+            <div>
+                <div class="bg-blue-500 text-white w-16 h-16 flex items-center justify-center mx-auto rounded-full text-xl font-bold">1</div>
+                <h3 class="mt-4 font-semibold text-lg">Enter Basic Info</h3>
+                <p class="text-gray-600 text-sm mt-2">Provide age, gender, height & weight</p>
+            </div>
+
+            <div>
+                <div class="bg-blue-500 text-white w-16 h-16 flex items-center justify-center mx-auto rounded-full text-xl font-bold">2</div>
+                <h3 class="mt-4 font-semibold text-lg">Diet Details</h3>
+                <p class="text-gray-600 text-sm mt-2">Share dietary habits & calories</p>
+            </div>
+
+            <div>
+                <div class="bg-blue-500 text-white w-16 h-16 flex items-center justify-center mx-auto rounded-full text-xl font-bold">3</div>
+                <h3 class="mt-4 font-semibold text-lg">Lifestyle Data</h3>
+                <p class="text-gray-600 text-sm mt-2">Input activity, sleep & stress</p>
+            </div>
+
+            <div>
+                <div class="bg-blue-500 text-white w-16 h-16 flex items-center justify-center mx-auto rounded-full text-xl font-bold">4</div>
+                <h3 class="mt-4 font-semibold text-lg">Get Results</h3>
+                <p class="text-gray-600 text-sm mt-2">Detailed risk analysis & suggestions</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WHY USE -->
+    <section class="mt-24">
+        <h2 class="text-center text-3xl font-bold">Why Use Our System?</h2>
+        <p class="text-center mt-2 text-gray-600">Evidence-based predictions to help you make informed health decisions</p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-4xl mx-auto mt-12">
+
+            <div>
+                <h3 class="font-bold text-lg">✔ Comprehensive Analysis</h3>
+                <p class="text-gray-600 mt-2">Evaluates 17+ lifestyle and health factors for accurate predictions.</p>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-lg">✔ Personalized Recommendations</h3>
+                <p class="text-gray-600 mt-2">Tailored advice based on your specific health risks.</p>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-lg">✔ Visual Reports</h3>
+                <p class="text-gray-600 mt-2">Interactive charts & downloadable PDF reports.</p>
+            </div>
+
+            <div>
+                <h3 class="font-bold text-lg">✔ Privacy Focused</h3>
+                <p class="text-gray-600 mt-2">Your health data stays private & secure.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="mt-24 flex justify-center">
+        <div class="bg-gradient-to-r from-blue-500 to-teal-500 p-10 rounded-xl max-w-4xl text-center text-white shadow-lg">
+            <h2 class="text-3xl font-bold">Take Control of Your Health Today</h2>
+            <p class="mt-3 text-lg">
+                Early detection & lifestyle modifications can reduce disease risk.
+            </p>
+
+            <a href="/predict/level1/"
+                class="block bg-white text-blue-600 font-semibold mt-8 py-3 rounded-lg">
+                Begin Assessment
+            </a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="text-center mt-16 py-8 text-gray-600 text-sm">
+        <strong>Medical Disclaimer:</strong>  
+        This tool provides predictions based on lifestyle factors and is not a substitute for medical advice.
+    </footer>
+
+
+
+    <!-- ----------------------------------------------- -->
+    <!-- 🔥 FLOATING CHATBOT (UI ONLY, PRO MODE COMING)  -->
+    <!-- ----------------------------------------------- -->
+
+    <!-- Chatbot Button -->
+    <div id="chatbot-btn"
+        class="fixed bottom-6 right-6 shadow-lg cursor-pointer transition transform hover:scale-110">
+        <img src="{% static 'images/chatbot.png' %}" 
+            alt="Chatbot"
+            class="w-20 h-20 drop-shadow-xl">
+    </div>
+
+    <!-- Chatbot Window -->
+    <div id="chatbotBox"
+        class="hidden fixed bottom-28 right-6 w-80 bg-white shadow-xl rounded-xl border border-gray-200">
+
+        <div class="p-3 bg-teal-500 text-white font-semibold rounded-t-xl flex justify-between items-center">
+            <span>Health Assistant (Pro)</span>
+            <button id="closeChat" class="text-white text-lg font-bold">×</button>
+        </div>
+
+        <div id="chatBody" class="p-3 h-64 overflow-y-auto text-sm"></div>
+
+        <div class="flex border-t">
+            <input id="chatInput"
+                type="text"
+                placeholder="Ask your health questions..."
+                class="flex-1 px-3 py-2 outline-none text-sm" />
+
+            <button id="chatSend"
+                class="px-4 bg-teal-500 text-white text-sm">Send</button>
+        </div>
+    </div>
+
+    <script>
+        const chatBtn = document.getElementById("chatbot-btn");
+        const chatBox = document.getElementById("chatbotBox");
+        const closeChat = document.getElementById("closeChat");
+
+    
+        const body = document.getElementById("chatBody");
+        const input = document.getElementById("chatInput");
+        const send = document.getElementById("chatSend");
+    
+        chatBtn.onclick = () => chatBox.classList.toggle("hidden");
+        closeChat.onclick = () => chatBox.classList.add("hidden");
+
+    
+        /* ---------------------- USER MESSAGE ---------------------- */
+        function userBubble(msg) {
+            body.innerHTML += `
+                <div class='p-2 bg-teal-100 text-right rounded mb-2'>${msg}</div>
+            `;
+            body.scrollTop = body.scrollHeight;
+        }
+    
+        /* ---------------------- BOT TYPING EFFECT ---------------------- */
+        function botTyping() {
+            const id = "typing_" + Date.now();
+            body.innerHTML += `
+                <div id="${id}" class='p-2 bg-gray-100 rounded mb-2 flex gap-1'>
+                    <span class="animate-bounce w-2 h-2 bg-gray-500 rounded-full"></span>
+                    <span class="animate-bounce w-2 h-2 bg-gray-500 rounded-full"></span>
+                    <span class="animate-bounce w-2 h-2 bg-gray-500 rounded-full"></span>
+                </div>
+            `;
+            body.scrollTop = body.scrollHeight;
+            return id;
+        }
+    
+        /* ---------------------- BOT FINAL REPLY ---------------------- */
+        function botReply(text) {
+            const typingId = botTyping();
+    
+            setTimeout(() => {
+                document.getElementById(typingId).outerHTML = `
+                    <div class='p-2 bg-gray-100 rounded mb-2 whitespace-pre-line'>${text}</div>
+                `;
+                body.scrollTop = body.scrollHeight;
+            }, 900);
+        }
+    
+        /* ---------------------- PRO MODE SMART AI ---------------------- */
+        function smartReply(m) {
+    
+            // Diabetes
+            if (m.includes("diabetes"))
+                return "🩸 *Diabetes Insights*\n• Limit sugar to <25g/day\n• Avoid white rice & sweets\n• Walk 20 mins after meals\n• Maintain healthy BMI";
+    
+            // Heart Disease
+            if (m.includes("heart"))
+                return "❤️ *Heart Health Guide*\n• Reduce stress & salty foods\n• Avoid smoking & oily food\n• Do 30 mins brisk walking daily\n• Monitor cholesterol";
+    
+            // Obesity
+            if (m.includes("obesity") || m.includes("fat") || m.includes("weight"))
+                return "⚖ *Weight Management*\n• 300–500 calorie deficit/day\n• High protein diet\n• Avoid sugar drinks\n• Target 8k–10k steps/day";
+    
+            // Hypertension / BP
+            if (m.includes("blood pressure") || m.includes("bp") || m.includes("hypertension"))
+                return "🩺 *Blood Pressure Control*\n• Reduce salt intake (<5g/day)\n• Sleep 7–8 hours\n• Reduce stress & caffeine";
+    
+            // Cholesterol
+            if (m.includes("cholesterol"))
+                return "🫀 *Cholesterol Tips*\n• Avoid fried & processed foods\n• Eat oats, almonds, fruits\n• Do cardio 20–30 mins";
+    
+            // Sleep
+            if (m.includes("sleep"))
+                return "😴 *Sleep Tips*\n• No screen 30 mins before sleep\n• Maintain room darkness\n• Consistent sleep schedule";
+    
+            // Water
+            if (m.includes("water"))
+                return "💧 Drink at least 2.5–3.5L water daily for hydration, kidney health, and weight loss.";
+    
+            // Stress
+            if (m.includes("stress"))
+                return "🧘 *Stress Relief*\n• Deep breathing 5 mins\n• Light walk\n• Music therapy\n• Reduce caffeine";
+    
+            // Diet
+            if (m.includes("diet"))
+                return "🥗 *Healthy Diet*\n• Reduce sugar & junk food\n• Eat vegetables + protein\n• Avoid late-night eating";
+    
+            // Exercise
+            if (m.includes("exercise") || m.includes("workout"))
+                return "🏋️ *Exercise Advice*\n• 30 mins brisk walk\n• 10 mins stretching\n• Strength training 3x/week";
+    
+            // Greetings
+            if (m.includes("hello") || m.includes("hi") || m.includes("hey"))
+                return "👋 Hello! I’m your Health AI Assistant.\nAsk me anything about:\n• Diabetes\n• Heart disease\n• Obesity\n• Diet plans\n• Sleep\n• Stress\n• Lifestyle tips";
+    
+            // Unknown
+            return "🤖 I can help with:\n• Diabetes / Heart / Obesity\n• Diet & Fitness\n• Sleep & Stress\n• Water intake\n• Healthy routines\n\nAsk me anything!";
+        }
+    
+        /* ---------------------- SEND BUTTON EVENT ---------------------- */
+        send.onclick = () => {
+            const msg = input.value.trim();
+            if (!msg) return;
+    
+            userBubble(msg);
+            input.value = "";
+    
+            botReply(smartReply(msg.toLowerCase()));
+        };
+    
+        /* ENTER KEY SUPPORT */
+        input.addEventListener("keypress", (e) => {
+            if (e.key === "Enter") send.click();
+        });
+    </script>
+</body>
+</html>
+    

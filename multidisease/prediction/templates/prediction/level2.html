@@ -1,0 +1,54 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'css/assessment.css' %}">
+
+<div class="page-title">Health Assessment</div>
+<div class="page-subtitle">Step 2 of 4</div>
+
+<div class="progress-container">
+    <div class="progress-bar" style="width: 50%;"></div>
+</div>
+
+<div class="card-box">
+    <div class="card-title">🥗 Diet Information</div>
+
+    <form action="{% url 'save_diet' %}" method="POST">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label>Diet Type *</label>
+            <select name="diet" required>
+                <option value="">Select</option>
+                <option value="balanced">Balanced</option>
+                <option value="high_protein">High Protein</option>
+                <option value="low_carb">Low Carb</option>
+                <option value="vegetarian">Vegetarian</option>
+                <option value="vegan">Vegan</option>
+                <option value="junk_heavy">Mostly Junk</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Daily Calories *</label>
+            <input type="number" name="calories" required>
+        </div>
+
+        <div class="form-group">
+            <label>Sugar Intake (g) *</label>
+            <input type="number" name="sugar" required>
+        </div>
+
+        <div class="form-group">
+            <label>Junk Food Frequency *</label>
+            <select name="junk" required>
+                <option value="">Select</option>
+                <option value="junk_none">No Junk Food</option>
+                <option value="junk_rarely">Rarely</option>
+                <option value="junk_sometimes">Sometimes</option>
+                <option value="junk_often">Often</option>
+            </select>
+        </div>
+        
+
+        <button class="btn-primary">Next</button>
+    </form>
+</div>

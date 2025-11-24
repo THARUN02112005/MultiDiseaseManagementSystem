@@ -1,0 +1,210 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Your Health Assessment Results</title>
+
+    <link rel="stylesheet" href="{% static 'css/final_result.css' %}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1 class="title">Your Health Assessment Results</h1>
+    <p class="subtitle">Based on your lifestyle and health data</p>
+
+    <!-- Overall Risk Card -->
+    <div class="overall-card">
+        <div class="icon">⚠️</div>
+        <h2>Overall Risk Level</h2>
+
+        <h1 class="risk-level">
+            {% if results.diabetes > 50 or results.heart > 50 or results.obesity > 50 or results.hypertension > 50 or results.cholesterol > 50 %}
+                HIGH
+            {% elif results.diabetes > 30 or results.heart > 30 or results.obesity > 30 or results.hypertension > 30 or results.cholesterol > 30 %}
+                MODERATE
+            {% else %}
+                LOW
+            {% endif %}
+        </h1>
+    </div>
+
+    <!-- Risk Cards Row 1 -->
+    <div class="risk-row">
+        <div class="risk-card">
+            <h3>Diabetes Risk</h3>
+            <span class="warn">⚠️</span>
+            <p class="desc">Based on BMI, diet, and lifestyle</p>
+
+            <h2 class="percent">{{ results.diabetes }}%</h2>
+            <div class="bar"><div class="fill" style="width: {{ results.diabetes }}%;"></div></div>
+        </div>
+
+        <div class="risk-card">
+            <h3>Heart Disease Risk</h3>
+            <span class="warn">⚠️</span>
+            <p class="desc">Based on activity and habits</p>
+
+            <h2 class="percent">{{ results.heart }}%</h2>
+            <div class="bar"><div class="fill" style="width: {{ results.heart }}%;"></div></div>
+        </div>
+
+        <div class="risk-card">
+            <h3>Obesity Risk</h3>
+            <span class="warn">⚠️</span>
+            <p class="desc">Based on BMI and lifestyle</p>
+
+            <h2 class="percent">{{ results.obesity }}%</h2>
+            <div class="bar"><div class="fill" style="width: {{ results.obesity }}%;"></div></div>
+        </div>
+    </div>
+
+    <!-- Risk Cards Row 2 -->
+    <div class="risk-row">
+        <div class="risk-card">
+            <h3>Hypertension Risk</h3>
+            <span class="warn">⚠️</span>
+            <p class="desc">Based on blood pressure and lifestyle</p>
+
+            <h2 class="percent">{{ results.hypertension }}%</h2>
+            <div class="bar"><div class="fill" style="width: {{ results.hypertension }}%;"></div></div>
+        </div>
+
+        <div class="risk-card">
+            <h3>Cholesterol Risk</h3>
+            <span class="warn">⚠️</span>
+            <p class="desc">Based on diet and metabolism</p>
+
+            <h2 class="percent">{{ results.cholesterol }}%</h2>
+            <div class="bar"><div class="fill" style="width: {{ results.cholesterol }}%;"></div></div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="chart-grid">
+        <div class="chart-card">
+            <h3>Risk Comparison</h3>
+            <canvas id="barChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Risk Distribution</h3>
+            <canvas id="pieChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Recommendations -->
+    <div class="recommend-card">
+        <h2>Personalized Recommendations</h2>
+        <p>Based on your risk assessment</p>
+
+        <ul>
+            {% for p in precautions %}
+            <li>✔️ {{ p }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <!-- Buttons -->
+    <div class="btn-row">
+        <a class="btn-download" href="{% url 'download_pdf' %}">📥 Download PDF Report</a>
+
+        <a class="btn-home" href="{% url 'dashboard' %}">🏠 Back to Home</a>
+    </div>
+
+    <p class="note">
+        <b>Disclaimer:</b> This prediction is based on lifestyle factors and statistical models.
+        It is not a medical diagnosis. Consult a qualified healthcare professional.
+    </p>
+
+</div>
+
+<script>
+    /* ---------------- BAR CHART (5 diseases) ---------------- */
+    const barCtx = document.getElementById('barChart').getContext('2d');
+    
+    new Chart(barCtx, {
+        type: 'bar',
+        data: {
+            labels: ['Diabetes', 'Heart Disease', 'Obesity', 'Hypertension', 'Cholesterol'],
+            datasets: [{
+                label: 'Risk Level (%)',
+                data: [
+                    {{ results.diabetes }},
+                    {{ results.heart }},
+                    {{ results.obesity }},
+                    {{ results.hypertension }},
+                    {{ results.cholesterol }}
+                ],
+                backgroundColor: ['#e63946', '#f77f00', '#d4a017', '#457b9d', '#9c27b0'],
+                borderColor: ['#b31f31', '#cc6600', '#b38c13', '#335c72', '#7a1f8f'],
+                borderWidth: 2
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } }
+        }
+    });
+    
+    
+    /* ---------------- PIE CHART (smaller size + 5 diseases) ---------------- */
+    /* ---------------- FIXED PIE CHART (clean & centered) ---------------- */
+const pieCtx = document.getElementById('pieChart').getContext('2d');
+
+new Chart(pieCtx, {
+    type: 'pie',
+    data: {
+        labels: [
+            'Diabetes',
+            'Heart Disease',
+            'Obesity',
+            'Hypertension',
+            'Cholesterol'
+        ],
+        datasets: [{
+            data: [
+                {{ results.diabetes }},
+                {{ results.heart }},
+                {{ results.obesity }},
+                {{ results.hypertension }},
+                {{ results.cholesterol }}
+            ],
+            backgroundColor: [
+                '#e63946',    // red
+                '#f77f00',    // orange
+                '#d4a017',    // yellow
+                '#457b9d',    // blue
+                '#9c27b0'     // purple
+            ],
+            borderColor: '#ffffff',
+            borderWidth: 3,
+            hoverOffset: 10
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        layout: { padding: 20 },
+        plugins: {
+            legend: {
+                position: 'right',
+                labels: {
+                    boxWidth: 18,
+                    padding: 12,
+                    font: { size: 14 }
+                }
+            }
+        }
+    }
+});
+
+    </script>
+        
+
+</body>
+</html>
